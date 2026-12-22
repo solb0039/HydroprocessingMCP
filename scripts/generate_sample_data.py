@@ -95,7 +95,7 @@ if __name__ == "__main__":
     ap.add_argument("--days", type=int, default=420)
     ap.add_argument("--freq", default="4h")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[1]
-                                         / "data/sample/synthetic_ulsd.csv"))
+                                         / "src/hydromcp/examples/sample/synthetic_ulsd.csv"))
     a = ap.parse_args()
     out = generate(a.days, a.freq)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

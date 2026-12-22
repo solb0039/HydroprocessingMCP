@@ -1,0 +1,57 @@
+# Your process unit. Uncomment everything below (remove the leading "# ") and edit.
+# One unit per file; the file name does not matter, the id does.
+#
+# Beds: list them top to bottom within each reactor, and reactors in flow order.
+#   cylindrical_height_ft   straight-side height available for loading
+#   includes_bottom_head    true for the lowest bed if material also fills the bottom head
+#   internals_area_ft2      cross-section taken by thermowells, downcomers etc.
+#   min_outage_ft           minimum free space required above the top layer
+#
+# current_loading: the catalyst in the unit today, layers listed top to bottom in each bed.
+#   Give each layer exactly one of depth_ft, volume_ft3, mass_lb or bed_fraction.
+#   Refer to it in the tools as "<unit id>:current".
+#
+# design_basis: representative operating data, used as the default for calibration.
+#   Calibration needs wabt_f and the measured product_sulfur_wppm (add product nitrogen,
+#   aromatics or conversion to calibrate those reactions too).
+
+# unit:
+#   id: MY-UNIT
+#   name: My hydrotreater
+#   service: ULSD
+#   max_wabt_f: 760
+#   product_sulfur_spec_wppm: 10
+#   reactors:
+#     - id: R-1
+#       inside_diameter_ft: 12.0
+#       head_type: "2:1_elliptical"      # or hemispherical, flat
+#       beds:
+#         - name: bed1
+#           cylindrical_height_ft: 18.0
+#           min_outage_ft: 0.5
+#           internals_area_ft2: 0.15
+#         - name: bed2
+#           cylindrical_height_ft: 26.0
+#           includes_bottom_head: true
+#           min_outage_ft: 0.5
+#   design_basis:
+#     feed_rate_bpd: 35000
+#     feed_sg: 0.865
+#     feed_sulfur_wppm: 12000
+#     feed_nitrogen_wppm: 250
+#     h2_partial_pressure_psia: 900
+#     wabt_f: 672
+#     product_sulfur_wppm: 8
+#     product_nitrogen_wppm: 12
+#   current_loading:
+#     id: MY-UNIT:current
+#     unit_id: MY-UNIT
+#     beds:
+#       - reactor_id: R-1
+#         bed_name: bed1
+#         layers:
+#           - {catalyst_id: MY-COMO-1, loading_method: dense, depth_ft: 16.0}
+#       - reactor_id: R-1
+#         bed_name: bed2
+#         layers:
+#           - {catalyst_id: MY-COMO-1, loading_method: dense, depth_ft: 24.0}
