@@ -33,12 +33,14 @@ def vessel_volume(inside_diameter_ft: float, tangent_length_ft: float,
 
 @mcp.tool
 def list_units() -> list[dict]:
-    """List process units (reactors and beds) defined in data/units."""
+    """List process units (reactors and beds): bundled examples and your own data folder."""
+    lib = get_library()
     return [{"id": u.id, "name": u.name, "service": u.service,
              "reactors": [{"id": r.id, "inside_diameter_ft": r.inside_diameter_ft,
                            "beds": [b.name for b in r.beds]} for r in u.reactors],
              "has_current_loading": u.current_loading is not None,
-             "max_wabt_f": u.max_wabt_f} for u in get_library().units()]
+             "max_wabt_f": u.max_wabt_f, "source": lib.source("unit", u.id)}
+            for u in lib.units()]
 
 
 @mcp.tool
@@ -49,7 +51,8 @@ def get_unit(unit_id: str) -> dict:
 
 @mcp.tool
 def add_unit(unit: ProcessUnit, persist: bool = True) -> dict:
-    """Add or replace a process unit definition (reactors, beds, current loading)."""
+    """Add or replace a process unit definition (reactors, beds, current loading). Saved to
+    units/<id>.yaml in your data folder."""
     get_library().add_unit(unit, persist)
     return {"added": unit.id, "persisted": persist}
 

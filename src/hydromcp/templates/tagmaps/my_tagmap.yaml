@@ -1,0 +1,15 @@
+# Map your historian / LIMS tag names to the names used with the equations.
+# Load data with tagmap_name: my_tagmap (the file name without .yaml).
+#   tag     raw column name as it appears in the export or PI
+#   name    name to use in calculations
+#   unit    optional, for reference
+#   scale / offset   optional conversion: value * scale + offset (e.g. mol% -> fraction: scale 0.01)
+
+tags: []
+
+# tags:
+#   - {tag: "11FI100.PV", name: feed_rate_bpd, unit: BPD, description: Fresh feed}
+#   - {tag: "11TI110.PV", name: bed1_t_in, unit: degF}
+#   - {tag: "11TI111.PV", name: bed1_t_out, unit: degF}
+#   - {tag: "11AI201_S", name: prod_s_wppm, unit: wppm}
+#   - {tag: "11AI131_H2", name: recycle_h2_mol, unit: mol frac, scale: 0.01}

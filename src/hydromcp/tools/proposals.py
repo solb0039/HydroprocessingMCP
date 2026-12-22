@@ -20,12 +20,15 @@ mcp = FastMCP("proposals")
 @mcp.tool
 def list_catalysts(function: str | None = None) -> list[dict]:
     """List catalysts in the library (optionally by function: grading, hdm, hds, hdn,
-    pretreat, hck, ...) with their key performance values."""
+    pretreat, hck, ...) with their key performance values. source is 'example' for the
+    bundled examples and 'user' for your own data folder."""
+    lib = get_library()
     return [{"id": c.id, "name": c.name, "vendor": c.vendor, "function": c.function,
              "metals": c.metals, "shape": c.shape, "size_mm": c.size_mm,
              "density_sock_lb_ft3": c.density_sock_lb_ft3, "activity": c.activity,
-             "deactivation_rate_f_per_month": c.deactivation_rate_f_per_month}
-            for c in get_library().catalysts() if function is None or c.function == function]
+             "deactivation_rate_f_per_month": c.deactivation_rate_f_per_month,
+             "source": lib.source("catalyst", c.id)}
+            for c in lib.catalysts() if function is None or c.function == function]
 
 
 @mcp.tool
@@ -36,7 +39,7 @@ def get_catalyst(catalyst_id: str) -> dict:
 
 @mcp.tool
 def add_catalyst(catalyst: Catalyst, persist: bool = True) -> dict:
-    """Add or replace a catalyst in the library (saved to data/catalysts/user_catalysts.yaml).
+    """Add or replace a catalyst in the library (saved to catalysts/user_catalysts.yaml in your data folder).
     activity values are relative volume activities vs the reference catalyst (RVA = 1.0)."""
     get_library().add_catalyst(catalyst, persist)
     return {"added": catalyst.id, "persisted": persist}
@@ -44,11 +47,14 @@ def add_catalyst(catalyst: Catalyst, persist: bool = True) -> dict:
 
 @mcp.tool
 def reload_library() -> dict:
-    """Re-read catalysts, units and proposals from the data folder."""
+    """Re-read catalysts, units and proposals from the bundled examples and your data
+    folder. Also reports which folders are in use and where saves go."""
     lib = get_library()
     lib.reload()
     return {"catalysts": len(lib.catalysts()), "units": len(lib.units()),
-            "proposals": len(lib.proposals()), "errors": lib.errors}
+            "proposals": len(lib.proposals()), "errors": lib.errors,
+            "folders_read": [{"origin": o, "path": str(p)} for o, p in lib.folders()],
+            "saves_go_to": str(lib.base)}
 
 
 @mcp.tool
@@ -67,9 +73,11 @@ def create_proposal(proposal: Proposal, persist: bool = True, contingency_pct: f
 @mcp.tool
 def list_proposals(unit_id: str | None = None) -> list[dict]:
     """List saved proposals (use '<unit_id>:current' to refer to a unit's existing loading)."""
+    lib = get_library()
     return [{"id": p.id, "name": p.name, "unit_id": p.unit_id,
+             "source": lib.source("proposal", p.id),
              "beds": [f"{b.reactor_id}/{b.bed_name}: " + ", ".join(l.catalyst_id for l in b.layers)
-                      for b in p.beds]} for p in get_library().proposals(unit_id)]
+                      for b in p.beds]} for p in lib.proposals(unit_id)]
 
 
 @mcp.tool

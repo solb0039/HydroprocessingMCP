@@ -1,0 +1,14 @@
+# Your expression equations (see README.md in this folder for the full guide).
+# An equation with the same name as a built-in one replaces it.
+
+equations: []
+
+# equations:
+#   - name: wabt_bed
+#     category: temperature
+#     description: Bed WABT, site standard (Tin + Tout)/2
+#     expression: "(t_in + t_out)/2"
+#     inputs:
+#       t_in:  {unit: degF, description: Bed inlet}
+#       t_out: {unit: degF, description: Bed outlet}
+#     output: {name: wabt, unit: degF}

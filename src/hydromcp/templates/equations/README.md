@@ -8,7 +8,7 @@ normalized-WABT method) without touching the package code.
 ## Option 1 — YAML expression (simple formulas)
 
 ```yaml
-# data/equations/my_equations.yaml
+# equations/my_equations.yaml in your data folder
 equations:
   - name: wabt_bed                      # overrides the built-in
     category: temperature
@@ -28,10 +28,10 @@ An input may have a `default:` value.
 Equations created through the `analysis_register_equation` tool are saved to
 `user_equations.yaml` in this folder.
 
-## Option 2 — Python plugin (anything more complex)
+## Option 2 — Python plugin (in this folder) (anything more complex)
 
 ```python
-# data/equations/my_kinetics.py
+# equations/my_kinetics.py in your data folder
 import numpy as np
 from hydromcp.core.equations import equation
 

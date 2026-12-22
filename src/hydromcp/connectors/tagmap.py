@@ -1,7 +1,7 @@
 """Tag maps rename raw historian/LIMS tags to canonical variable names (and apply
 scale/offset), so equations can be applied with consistent column names.
 
-YAML format (<data dir>/tagmaps/<name>.yaml):
+YAML format (<data dir>/tagmaps/<name>.yaml; the bundled examples are searched second):
     tags:
       - {tag: "11TI101.PV", name: bed1_t_in, unit: degF, description: Bed 1 inlet}
       - {tag: "11FI100.PV", name: feed_rate_bpd, unit: BPD}
@@ -20,12 +20,16 @@ from hydromcp.core.schemas import TagMapping
 
 def load_tagmap(name_or_path: str) -> list[TagMapping]:
     p = Path(name_or_path).expanduser()
-    if not p.exists():
-        p = config.data_dir() / "tagmaps" / f"{name_or_path}.yaml"
-    if not p.exists():
-        raise FileNotFoundError(f"Tag map '{name_or_path}' not found")
+    if not p.is_file():
+        candidates = [config.data_dir() / "tagmaps", config.examples_dir() / "tagmaps"]
+        found = [d / f"{name_or_path}{ext}" for d in candidates for ext in (".yaml", ".yml")]
+        found = [f for f in found if f.is_file()]
+        if not found:
+            raise FileNotFoundError(
+                f"Tag map '{name_or_path}' not found in {[str(c) for c in candidates]}")
+        p = found[0]
     doc = yaml.safe_load(p.read_text()) or {}
-    return [TagMapping.model_validate(t) for t in doc.get("tags", [])]
+    return [TagMapping.model_validate(t) for t in doc.get("tags") or []]
 
 
 def apply_tagmap(df: pd.DataFrame, mappings: list[TagMapping],

@@ -39,10 +39,19 @@ def load_file(path: str, time_column: str | None = None, sheet: str | int | None
     """Load a CSV, Excel or Parquet file of time-series process data into the session.
 
     time_column is auto-detected when omitted. tagmap_name applies a tag map from
-    data/tagmaps to rename raw tags to canonical names. Returns a dataset summary with
-    the dataset_id used by the other tools."""
+    your data folder (or the bundled examples) to rename raw tags to canonical names.
+    Returns a dataset summary with the dataset_id used by the other tools."""
     df = files.load_file(path, time_column, sheet, skiprows)
     return _store(df, f"file:{path}", tagmap_name, dataset_id)
+
+
+@mcp.tool
+def load_sample_dataset(dataset_id: str = "sample") -> dict:
+    """Load the bundled synthetic ULSD historian dataset (about 14 months, 4-hour data) with
+    the example tag map applied. Matches the example unit ULSD-1; useful for trying the
+    workflow before connecting real data."""
+    df = files.load_file(str(config.sample_data_path()))
+    return _store(df, "example:synthetic_ulsd.csv", "example", dataset_id)
 
 
 @mcp.tool
@@ -251,7 +260,7 @@ def register_equation(name: str, expression: str, inputs: dict[str, dict], outpu
     inputs: {'t_in': {'unit': 'degF', 'description': '...', 'default': 0}}
     output: {'name': 'wabt', 'unit': 'degF'}
     Allowed functions: exp, log/ln, log10, sqrt, abs, Min, Max, sin, cos, tan, pi.
-    persist=True saves it to data/equations/user_equations.yaml."""
+    persist=True saves it to equations/user_equations.yaml in your data folder."""
     eq = make_expression_equation(name, expression, inputs, output, category, description,
                                   reference)
     REGISTRY.register(eq)
@@ -262,7 +271,8 @@ def register_equation(name: str, expression: str, inputs: dict[str, dict], outpu
 
 @mcp.tool
 def reload_user_equations() -> dict:
-    """Reload user equation plugins (*.py) and YAML expressions from data/equations."""
+    """Reload user equation plugins (*.py) and YAML expressions from the equations/ folder
+    of your data folder."""
     return {"loaded": load_user_equations(config.data_dir() / "equations")}
 
 

@@ -1,12 +1,9 @@
 """HydroprocessingMCP server: mounts the section servers and exposes browsable resources.
 
-Run:  uv run hydromcp            (stdio, for desktop/CLI MCP clients)
-      uv run hydromcp --http     (streamable HTTP on 127.0.0.1:8000)
+Run with the `hydromcp` command (see hydromcp/cli.py): stdio by default, --http for HTTP.
 """
 
 from __future__ import annotations
-
-import sys
 
 from fastmcp import FastMCP
 
@@ -58,12 +55,7 @@ def units_resource() -> list[dict]:
     return [u.model_dump(exclude_none=True) for u in get_library().units()]
 
 
-def main() -> None:
-    if "--http" in sys.argv:
-        mcp.run(transport="http", host="127.0.0.1", port=8000)
-    else:
-        mcp.run()
-
-
 if __name__ == "__main__":
+    from hydromcp.cli import main
+
     main()

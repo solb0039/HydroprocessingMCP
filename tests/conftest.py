@@ -1,11 +1,20 @@
 import asyncio
 import json
+import os
+import tempfile
 from pathlib import Path
 
 import pytest
 
+# Keep tests away from the real ~/.hydromcp: use a throwaway data folder for the session.
+_TMP_DATA = tempfile.mkdtemp(prefix="hydromcp-test-")
+os.environ["HYDROMCP_DATA_DIR"] = _TMP_DATA
+os.environ.pop("HYDROMCP_LOAD_EXAMPLES", None)
+
+from hydromcp import config  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLE = ROOT / "data" / "sample" / "synthetic_ulsd.csv"
+SAMPLE = config.sample_data_path()
 
 
 @pytest.fixture(scope="session")
