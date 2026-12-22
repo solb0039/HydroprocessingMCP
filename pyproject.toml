@@ -3,6 +3,10 @@ name = "hydromcp"
 version = "0.1.0"
 description = "FastMCP server for refinery hydroprocessing analysis, catalyst loading, forecasting and catalyst-system proposals"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "mcp-server", "hydroprocessing", "hydrotreating",
+            "hydrocracking", "refining", "catalyst", "chemical-engineering"]
 requires-python = ">=3.11"
 dependencies = [
     "fastmcp>=2.10",

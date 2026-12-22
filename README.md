@@ -1,8 +1,11 @@
-# HydroprocessingMCP
+# HydroprocessingMCP: Hydroprocessing MCP Server
 
-A [FastMCP](https://gofastmcp.com) server (and plain Python library) for refinery
-hydroprocessing engineering: hydrotreaters (naphtha, kerosene, ULSD, VGO/FCC pretreat) and
-hydrocrackers. Its layout follows [ChemMCP](https://github.com/OSU-NLP-Group/ChemMCP): tools
+**Hydroprocessing MCP server** for refinery hydrotreating and hydrocracking engineering. It lets
+AI assistants and agents analyze unit data, plan catalyst loadings, forecast catalyst
+deactivation and compare catalyst systems.
+
+It covers hydrotreaters (naphtha, kerosene, ULSD, VGO/FCC pretreat) and hydrocrackers, and is
+built with [FastMCP](https://gofastmcp.com); everything also works as a plain Python library. Its layout follows [ChemMCP](https://github.com/OSU-NLP-Group/ChemMCP): tools
 are grouped by domain, each one is usable from an LLM client or from Python, and
 [RDKit](https://github.com/rdkit/rdkit) backs the molecule tools.
 
@@ -172,3 +175,7 @@ src/hydromcp/
 scripts/generate_sample_data.py   synthetic ULSD historian export, generated from the model
 tests/                 unit tests plus an end-to-end MCP workflow test
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
