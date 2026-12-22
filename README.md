@@ -1,5 +1,7 @@
 # HydroprocessingMCP: Hydroprocessing MCP Server
 
+<!-- mcp-name: io.github.solb0039/hydromcp -->
+
 **Hydroprocessing MCP server** for refinery hydrotreating and hydrocracking engineering. It lets
 AI assistants and agents analyze unit data, plan catalyst loadings, forecast catalyst
 deactivation and compare catalyst systems.

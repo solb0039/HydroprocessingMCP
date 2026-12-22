@@ -1,0 +1,66 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.solb0039/hydromcp",
+  "title": "HydroprocessingMCP",
+  "description": "Hydroprocessing MCP server: refinery hydrotreater data analysis, catalyst loading and forecasting",
+  "repository": {
+    "url": "https://github.com/solb0039/HydroprocessingMCP",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/solb0039/HydroprocessingMCP",
+  "version": "0.2.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "hydromcp",
+      "version": "0.2.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HYDROMCP_DATA_DIR",
+          "description": "Your data folder (catalysts, units, proposals, equations, tag maps). Default ~/.hydromcp",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "HYDROMCP_LOAD_EXAMPLES",
+          "description": "Set to false to hide the bundled example catalysts, unit and proposals",
+          "format": "boolean",
+          "isRequired": false,
+          "default": "true"
+        },
+        {
+          "name": "PI_WEB_API_URL",
+          "description": "PI Web API base URL, e.g. https://piserver/piwebapi",
+          "isRequired": false
+        },
+        {
+          "name": "PI_DATA_SERVER",
+          "description": "Default PI Data Archive name for bare tag names",
+          "isRequired": false
+        },
+        {
+          "name": "PI_WEB_API_USER",
+          "description": "PI Web API basic-auth user name",
+          "isRequired": false
+        },
+        {
+          "name": "PI_WEB_API_PASSWORD",
+          "description": "PI Web API basic-auth password",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PI_WEB_API_TOKEN",
+          "description": "PI Web API bearer token (alternative to user/password)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,8 @@ jobs:
           version=$(uv run --no-project python -c "import re,pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('src/hydromcp/__init__.py').read_text()).group(1))")
           echo "package version: $version, release tag: ${{ github.event.release.tag_name }}"
           test "v$version" = "${{ github.event.release.tag_name }}"
+          # server.json (MCP Registry listing) must carry the same version
+          test "$(jq -r .version server.json)" = "$version"
       - run: uv sync --group dev
       - run: uv run pytest -q
       - run: uv build
